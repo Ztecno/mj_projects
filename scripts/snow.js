@@ -6,7 +6,7 @@
   document.body.appendChild(canvas);
   const ctx = canvas.getContext("2d", { alpha: true });
   let width = 0, height = 0, flakes = [];
-  const count = 	Math.min(300, Math.max(180, Math.floor(window.innerWidth / 4)))
+  const count = Math.min(88, Math.max(26, Math.floor(window.innerWidth / 15)));
   const resize = () => {
     width = window.innerWidth;
     height = window.innerHeight;
@@ -19,10 +19,10 @@
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.2 + .7,
-      speed: Math.random() * .8 + .35,
-      drift: (Math.random() - .5) * .55,
-      alpha: Math.random() * .55 + .25
+      r: Math.random() * 1.35 + .45,
+      speed: Math.random() * .33 + .2,
+      drift: (Math.random() - .5) * .32,
+      alpha: Math.random() * .22 + .1
     }));
   };
   const render = () => {
@@ -33,7 +33,7 @@
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
       f.y += f.speed;
-      f.x += f.drift + Math.sin(f.y * .012) * .25;
+      f.x += f.drift + Math.sin(f.y * .012) * .12;
       if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
       if (f.x > width + 5) f.x = -5;
       if (f.x < -5) f.x = width + 5;
