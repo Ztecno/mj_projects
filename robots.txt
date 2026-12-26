@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mjprojects.org/sitemap.xml
+Sitemap: https://ztecno.github.io/mj_projects/sitemap.xml
